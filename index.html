@@ -47,6 +47,8 @@ header button,.prod button{border:1px solid #c9ccd1}
 .foto{background:linear-gradient(135deg,#f4f5f6,#d9dce0)}
 .sin{font:1.2rem Georgia,serif;letter-spacing:.35em;color:#6b6f75}
 .precio{font-size:1.25rem}
+
+.categorias{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin:22px 0}.categoria{min-height:118px;border:1px solid var(--linea);background:linear-gradient(145deg,#f7f7f7,#e5e7e9);color:#171717;padding:20px 14px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;white-space:normal}.categoria strong{font:400 1.25rem Georgia,serif}.categoria span{font-size:.85rem;color:#555}.categoria:hover{background:#dedfe1}
 </style>
 </head>
 <body>
@@ -88,9 +90,11 @@ function pintar(){
  $('#cats').innerHTML=['Todos','Ofertas',...new Set(ps.map(p=>p.cat))].map(c=>`<button data-cat="${esc(c)}" class="${c==cat?'on':''}">${esc(c)}</button>`).join('');
  const l=ps.filter(p=>(cat=='Todos'||(cat=='Ofertas'?p.antes>p.precio:p.cat==cat))&&(p.nombre+' '+p.desc+' '+p.cat).toLowerCase().includes(q));
  const inicio=cat=='Todos'&&!q;
+ const categorias=[['Perfumes','Fragancias para todos'],['Ropa','Moda y prendas'],['Audífonos','Audio inalámbrico y más'],['Tecnología','Accesorios y gadgets'],['Accesorios','Complementos para tu día'],['Hogar','Artículos para casa']];
+ const menuCategorias='<h2>Explora nuestras categorías</h2><div class="categorias">'+categorias.map(([c,sub])=>'<button class="categoria" data-cat="'+c+'"><strong>'+c+'</strong><span>'+sub+' →</span></button>').join('')+'</div>';
  $('#promo').hidden=!inicio;
- $('#contenido').innerHTML=(inicio?bloque('Productos destacados',ps.filter(p=>p.dest)):'')
-  +(bloque(inicio?'Todo el catálogo':esc(cat),l)||(q?'<p>No encontramos productos. Prueba otra búsqueda.</p>':'<p>Muy pronto publicaremos nuestro catálogo.</p>'));
+ $('#contenido').innerHTML=(inicio?menuCategorias+bloque('Productos destacados',ps.filter(p=>p.dest)):'')
+  +(inicio?'':(bloque(esc(cat),l)||(q?'<p>No encontramos productos. Prueba otra búsqueda.</p>':'<p>Próximamente agregaremos productos a esta categoría.</p>')));
  $('#verCarrito').textContent='Carrito ('+Object.values(carrito).reduce((a,b)=>a+b,0)+')';
 }
 function abrir(html){$('#d').innerHTML=html+'<p><button class="sec" data-cerrar>Cerrar</button></p>';if(!$('#d').open)$('#d').showModal()}
