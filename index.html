@@ -126,7 +126,7 @@ document.addEventListener('click',e=>{
  else if(d.mas||d.menos||d.quitar){const id=d.mas||d.menos||d.quitar;carrito[id]=d.quitar?0:(carrito[id]||0)+(d.mas?1:-1);if(carrito[id]<1)delete carrito[id];guardar('carrito',carrito);pintar();if(enD)verCarrito()}
  else if(b.id=='verCarrito')verCarrito();
  else if('cerrar' in d){if(editando&&$('#f_nombre'))panel();else{editando=false;$('#d').close()}}
- else if(b.id=='admin'){datos=leer('borrador',publicado);pintar();panel()}
+ else if(b.id=='admin'){datos=leer('borrador',publicado);if(!datos.whatsapp)datos.whatsapp=publicado.whatsapp;pintar();panel()}
  else if(d.editar)formulario(d.editar);
  else if(d.borrar){if(confirm('¿Eliminar este producto?')){datos.productos=datos.productos.filter(p=>p.id!=d.borrar);salvar();panel()}}
  else if('guardar' in d){
