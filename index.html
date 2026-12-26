@@ -60,7 +60,7 @@ header button,.prod button{border:1px solid #c9ccd1}
 <section class="promo" id="promo"><h1>Nueva colección</h1><div>Haz tu pedido en línea y <b>confírmalo por WhatsApp</b>.</div></section>
 <div id="contenido"></div>
 </main>
-<footer><div><p>Pedidos y atención por WhatsApp.</p><button id="admin">Administrar tienda</button></div></footer>
+<footer><div><p>Pedidos y atención por WhatsApp.</p><span>PAIX · Atención por WhatsApp</span></div></footer>
 <dialog id="d"></dialog>
 
 <script type="application/json" id="datos">{"nombre":"PAIX","whatsapp":"528126054841","productos":[{"id":1,"nombre":"Lenovo LP40 Pro","cat":"Audífonos","precio":250,"antes":0,"desc":"Audífonos inalámbricos Bluetooth con estuche de carga.","car":"Conexión Bluetooth · Estuche de carga · Diseño in-ear","foto":"https://media.falabella.com/falabellaCL/142403564_01/w%3D1500%2Ch%3D1500%2Cfit%3Dcover","enlace":"","disp":true,"dest":true,"fotos":["https://i5.walmartimages.com/seo/Lenovo-Original-LP40-Pro-Wireless-Earphones-2022-white_abbd8335-a71d-4a62-b344-2580f6425b0f.b27c5cb0585de7f80c85f57fe8478316.jpeg","https://salt.tikicdn.com/ts/product/d7/4c/37/bf9416cd78883a492a3bae6b9f4cd758.jpg"]},{"id":2,"nombre":"Lenovo EA110","foto":"https://http2.mlstatic.com/D_Q_NP_829750-MLA101803898239_122025-O.webp","fotos":["https://cf.shopee.co.th/file/sg-11134201-7reqk-m2x9vsjlmpf214"],"desc":"Audífonos Bluetooth de diseño compacto con estuche de carga. Para escuchar música y atender llamadas.","car":"Bluetooth · Micrófono · Estuche de carga","referencia":4.7,"fuente":"https://listado.mercadolibre.com.mx/electronica-audio-video/audio/audifonos/lenovo/nuevo/","cat":"Audífonos","precio":null,"antes":0,"disp":false,"dest":false,"enlace":""},{"id":3,"nombre":"Lenovo EA166","foto":"https://img.ltwebstatic.com/v4/j/spmp/2025/08/19/f6/17555695032a0b64f1ae52ec132fe8a90462e2e3de_square_thumbnail_750x999.webp","fotos":["https://img.ltwebstatic.com/v4/j/spmp/2025/08/19/ac/17555695036bb8ad4bdfb061747a349b236ed4a1e3_square_thumbnail_750x999.webp"],"desc":"Audífonos inalámbricos de perfil discreto con estuche portátil. Una opción para música y llamadas diarias.","car":"Bluetooth · Micrófono · Estuche de carga","referencia":4.7,"fuente":"https://listado.mercadolibre.com.mx/electronica-audio-video/audio/audifonos/lenovo/in-ear/nuevo/","cat":"Audífonos","precio":null,"antes":0,"disp":false,"dest":false,"enlace":""},{"id":4,"nombre":"Lenovo LE208","foto":"https://http2.mlstatic.com/D_NQ_NP_962975-CBT90061303977_082025-O.webp","fotos":["https://http2.mlstatic.com/D_Q_NP_2X_630161-CBT89685863124_082025-P.webp","https://shopinverse.com/cdn/shop/files/lenovo-services-le208-true-wireless-bluetooth-earbuds-3390551.jpg?v=1781801047&width=1024"],"desc":"Audífonos Bluetooth con estuche de carga y diseño intraural. Pensados para llevar contigo y escuchar música.","car":"Bluetooth · Micrófono · Estuche de carga","cat":"Audífonos","precio":null,"antes":0,"disp":false,"dest":false,"enlace":""}]}</script>
@@ -71,7 +71,7 @@ const $=s=>document.querySelector(s);
 const leer=(k,v)=>{try{return JSON.parse(localStorage.getItem(k))??v}catch{return v}};
 const guardar=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{alert('No se pudo guardar en este navegador. Descarga la tienda actualizada antes de cerrar.')}};
 const publicado=JSON.parse($('#datos').textContent);
-let datos=publicado, carrito=leer('carrito',{}), cat='Todos', editando=false;
+let datos=publicado, carrito=leer('carrito',{}), cat='Todos';
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const $$=n=>'$'+Number(n).toLocaleString('es-MX',{minimumFractionDigits:2});
 const P=id=>datos.productos.find(p=>p.id==id);
@@ -100,56 +100,19 @@ function verCarrito(){
  abrir('<h2>Tu pedido</h2>'+(items.map(([id,n])=>`<div class="fila"><span>${esc(P(id).nombre)}<br><small>${$$(P(id).precio*n)}</small></span><span><button class="sec" data-menos="${id}">−</button> ${n} <button class="sec" data-mas="${id}">+</button> <button data-quitar="${id}">Quitar</button></span></div>`).join('')
  ||'<p>Tu carrito está vacío. Agrega productos del catálogo.</p>')+(items.length?`<h3>Total: ${$$(total)}</h3><label>Tu nombre<input id="cliente"></label><label>Dirección o notas<textarea id="notas"></textarea></label><button id="pedir">Enviar pedido por WhatsApp</button>`:''));
 }
-function panel(){
- editando=true;
- abrir(`<h2>Administrar tienda</h2><p>Los cambios se ven solo en este navegador hasta que descargues el archivo y lo subas a GitHub.</p>
- <label>Nombre de la tienda<input id="nom" value="${esc(datos.nombre)}"></label>
- <label>WhatsApp con código de país (52...)<input id="wa" inputmode="numeric" value="${esc(datos.whatsapp)}"></label>
- <button data-editar="0">Agregar producto</button> <button id="bajar">Descargar tienda actualizada</button>
- ${datos.productos.map(p=>`<div class="fila"><span>${esc(p.nombre)}</span><span><button class="sec" data-editar="${p.id}">Editar</button> <button data-borrar="${p.id}">Eliminar</button></span></div>`).join('')}`);
-}
-function formulario(id){
- const p=P(id)||{id:0,nombre:'',cat:'',precio:'',antes:'',desc:'',car:'',foto:'',enlace:'',disp:true,dest:false};
- const c=(k,t,x='')=>`<label>${t}<input id="f_${k}" value="${esc(p[k])}" ${x}></label>`;
- abrir(`<h2>${p.id?'Editar':'Nuevo'} producto</h2>
- ${c('enlace','Enlace del proveedor (referencia)','type="url" placeholder="https://"')}
- ${c('nombre','Nombre')}${c('cat','Categoría')}${c('precio','Precio','type="number" min="0" step="0.01"')}${c('antes','Precio anterior (para ofertas)','type="number" min="0" step="0.01"')}
- ${c('desc','Descripción')}${c('car','Características')}${c('foto','Foto (enlace de imagen)')}
- <label>O sube una foto<input id="archivo" type="file" accept="image/*"></label>
- <label><input type="checkbox" id="f_disp" style="width:auto" ${p.disp?'checked':''}> Disponible</label>
- <label><input type="checkbox" id="f_dest" style="width:auto" ${p.dest?'checked':''}> Destacado</label>
- <button data-guardar="${p.id}">Guardar producto</button>`);
-}
-const salvar=()=>{guardar('borrador',datos);pintar()};
 document.addEventListener('click',e=>{
  const b=e.target.closest('button,[data-ver]');if(!b)return;const d=b.dataset,enD=$('#d').contains(b);
  if(d.cat){cat=d.cat;pintar()}
  else if(d.ver){const p=P(d.ver);abrir(`${galeria(p)}<h2>${esc(p.nombre)}</h2><p>${esc(p.desc)}</p><p><b>Características:</b> ${esc(p.car)}</p><p class="precio">${p.precio==null?"Consultar precio":$$(p.precio)}</p>${p.precio==null?`<a class="btn" href="https://wa.me/${esc(datos.whatsapp)}?text=${encodeURIComponent("Hola, quiero consultar el precio de "+p.nombre)}" target="_blank" rel="noopener">Consultar por WhatsApp</a>`:p.disp?`<button data-mas="${p.id}">Agregar al carrito</button>`:"Agotado"}${opiniones(p)}`)}
  else if(d.mas||d.menos||d.quitar){const id=d.mas||d.menos||d.quitar;carrito[id]=d.quitar?0:(carrito[id]||0)+(d.mas?1:-1);if(carrito[id]<1)delete carrito[id];guardar('carrito',carrito);pintar();if(enD)verCarrito()}
  else if(b.id=='verCarrito')verCarrito();
- else if('cerrar' in d){if(editando&&$('#f_nombre'))panel();else{editando=false;$('#d').close()}}
- else if(b.id=='admin'){datos=leer('borrador',publicado);if(!datos.whatsapp)datos.whatsapp=publicado.whatsapp;pintar();panel()}
- else if(d.editar)formulario(d.editar);
- else if(d.borrar){if(confirm('¿Eliminar este producto?')){datos.productos=datos.productos.filter(p=>p.id!=d.borrar);salvar();panel()}}
- else if('guardar' in d){
-  const v=k=>$('#f_'+k).value.trim();
-  if(!v('nombre')||!(+v('precio')>0))return alert('Escribe el nombre y un precio mayor a cero.');
-  const p={id:+d.guardar||Date.now(),nombre:v('nombre'),cat:v('cat')||'General',precio:+v('precio'),antes:+v('antes'),desc:v('desc'),car:v('car'),foto:v('foto'),enlace:v('enlace'),disp:$('#f_disp').checked,dest:$('#f_dest').checked};
-  const i=datos.productos.findIndex(x=>x.id==p.id);i<0?datos.productos.push(p):datos.productos[i]=p;salvar();panel()}
- else if(b.id=='bajar'){
-  const json=JSON.stringify(datos).replace(/</g,'\\u003c');
-  const html=ORIGINAL.replace(/(<script type="application\/json" id="datos">)[\s\S]*?(<\/script>)/,(m,a,z)=>a+json+z);
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='index.html';a.click()}
+ else if('cerrar' in d){$('#d').close()}
+
  else if(b.id=='pedir'){
   if(!datos.whatsapp)return alert('La tienda aún no tiene número de WhatsApp. Agrégalo en Administrar tienda.');
   const items=Object.entries(carrito).filter(([id])=>P(id)?.disp);
   const txt=`Pedido de ${$('#cliente').value}\n`+items.map(([id,n])=>`${n} x ${P(id).nombre}: ${$$(P(id).precio*n)}`).join('\n')+`\nTotal: ${$$(items.reduce((s,[id,n])=>s+P(id).precio*n,0))}\n${$('#notas').value}`;
   window.open(`https://wa.me/${datos.whatsapp.replace(/\D/g,'')}?text=${encodeURIComponent(txt)}`,'_blank')}
-});
-document.addEventListener('change',e=>{
- if(e.target.id=='nom'){datos.nombre=e.target.value;salvar()}
- if(e.target.id=='wa'){datos.whatsapp=e.target.value;salvar()}
- if(e.target.id=='archivo'&&e.target.files[0]){const img=new Image();img.onload=()=>{const c=document.createElement('canvas'),k=Math.min(1,700/Math.max(img.width,img.height));c.width=img.width*k;c.height=img.height*k;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);$('#f_foto').value=c.toDataURL('image/jpeg',.8);URL.revokeObjectURL(img.src)};img.src=URL.createObjectURL(e.target.files[0])}
 });
 $('#buscar').addEventListener('input',pintar);
 pintar();
