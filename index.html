@@ -71,6 +71,26 @@ footer p{margin:0}
 .hero-art{background:#e9e9e9}
 .hero-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:normal;filter:none}
 .hero-caption{background:#f5f4eecc;padding:5px 8px;border-radius:2px}
+
+/* Controles de navegación y compra */
+button,.btn{background:transparent;color:var(--ink);border:0;border-radius:0;font-size:14px;font-weight:500;padding:0;box-shadow:none;transition:color .15s}
+button:hover,.btn:hover{background:transparent;color:#54594c}
+#verCarrito{border:0;border-bottom:1px solid var(--ink);padding:6px 0;background:transparent;font-weight:600}
+#buscar{border:0;border-bottom:1px solid #a9aaa0;border-radius:0;background:transparent;padding:9px 0}
+nav button{padding:13px 0;border:0}
+nav button.on{box-shadow:inset 0 -1px var(--ink)}
+#explorar{padding:8px 0;border:0;border-bottom:1px solid var(--ink);font-size:15px;font-weight:600;gap:12px}
+#explorar span{font-size:16px}
+.categorias{gap:24px}
+.categoria{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;min-height:72px;padding:12px 0;text-align:left}
+.categoria:hover{background:transparent;border-bottom-color:var(--ink)}
+.categoria strong{font-size:22px}
+.categoria i{font-size:16px;color:var(--muted)}
+.prod button{background:transparent;border:0;border-bottom:1px solid #a9aaa0;border-radius:0;padding:5px 0;font-size:13px;font-weight:600}
+.prod button:hover{background:transparent;color:var(--ink);border-bottom-color:var(--ink)}
+dialog button,dialog .btn{border:1px solid var(--line);padding:9px 13px;border-radius:3px;background:transparent;color:var(--ink)}
+dialog #pedir{background:var(--ink);color:#fff;border-color:var(--ink)}
+@media(max-width:640px){.categorias{gap:4px}.categoria{padding:10px 0;min-height:60px}.prod button{font-size:12px}}
 </style>
 </head>
 <body>
@@ -82,7 +102,7 @@ footer p{margin:0}
 <nav id="cats" aria-label="Categorías"></nav>
 <main>
 <section class="promo" id="promo">
-<div class="hero-copy"><span class="eyebrow">PAIX · Colección</span><h1>Selección de temporada</h1><p>Descubre fragancias, prendas y audio. Explora el catálogo y confirma tu pedido por WhatsApp.</p><button id="explorar">Explorar catálogo <span aria-hidden="true">→</span></button></div>
+<div class="hero-copy"><span class="eyebrow">PAIX · Colección</span><h1>Selección de temporada</h1><p>Descubre fragancias, prendas y audio. Explora el catálogo y confirma tu pedido por WhatsApp.</p><button id="explorar">Explorar catálogo <span aria-hidden="true">↗</span></button></div>
 <div class="hero-art"><img id="heroImg" alt="Afnan 9 PM Night Out Extrait de Parfum"><span class="hero-caption">Selección PAIX</span></div>
 </section>
 <div id="contenido"></div>
